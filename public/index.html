@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureLife Insurance — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0a1628;
+    --navy2:   #112240;
+    --gold:    #c9a84c;
+    --gold2:   #e8c96a;
+    --cream:   #faf8f3;
+    --muted:   #8a9bb5;
+    --red:     #e05252;
+    --green:   #2ecc8a;
+    --glass:   rgba(255,255,255,0.05);
+    --border:  rgba(201,168,76,0.25);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── animated background ── */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(46,100,200,0.12) 0%, transparent 60%),
+      var(--navy);
+  }
+  .bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page-wrap {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 480px;
+    padding: 24px 20px;
+  }
+
+  /* ── Brand ── */
+  .brand {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .brand-logo {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+  }
+  .brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+  }
+  .brand p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── Role tabs ── */
+  .role-tabs {
+    display: flex;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .role-tab {
+    flex: 1;
+    padding: 11px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.25s;
+    user-select: none;
+  }
+  .role-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .card .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Form ── */
+  .field {
+    margin-bottom: 18px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+  input::placeholder { color: rgba(138,155,181,0.5); }
+  input.error { border-color: var(--red); }
+
+  .field-error {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 5px;
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  /* ── Submit ── */
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+  }
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(201,168,76,0.45);
+  }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* ── Alert ── */
+  .alert {
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: none;
+    animation: shake 0.4s ease;
+  }
+  .alert.error-alert  { background: rgba(224,82,82,0.15); border: 1px solid rgba(224,82,82,0.4); color: #f87171; display: flex; align-items: center; gap: 8px; }
+  .alert.success-alert { background: rgba(46,204,138,0.15); border: 1px solid rgba(46,204,138,0.4); color: #6ee7b7; display: flex; align-items: center; gap: 8px; }
+
+  /* ── Demo credentials ── */
+  .demo-box {
+    margin-top: 24px;
+    background: rgba(201,168,76,0.06);
+    border: 1px dashed rgba(201,168,76,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .demo-box strong { color: var(--gold); }
+
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(16px); }  to { opacity:1; transform:translateY(0); } }
+  @keyframes shake {
+    0%,100% { transform:translateX(0); }
+    20%,60%  { transform:translateX(-6px); }
+    40%,80%  { transform:translateX(6px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="page-wrap">
+
+  <div class="brand">
+    <div class="brand-logo">🛡️</div>
+    <h1>SecureLife Insurance</h1>
+    <p>Policy Management Portal</p>
+  </div>
+
+  <!-- Role Selector -->
+  <div class="role-tabs">
+    <div class="role-tab active" id="tab-customer" onclick="switchRole('customer')">👤 Customer</div>
+    <div class="role-tab"        id="tab-agent"    onclick="switchRole('agent')">🏢 Agent</div>
+  </div>
+
+  <!-- Login Card -->
+  <div class="card">
+    <h2 id="card-title">Customer Login</h2>
+    <p class="subtitle" id="card-sub">Access your policies, applications & claims</p>
+
+    <div class="alert" id="alert-box"></div>
+
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" oninput="clearErr('email')">
+      <div class="field-error" id="email-err">Please enter a valid email address</div>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••" oninput="clearErr('password')">
+      <div class="field-error" id="password-err">Password must be at least 4 characters</div>
+    </div>
+
+    <button class="btn-submit" id="login-btn" onclick="handleLogin()">Sign In</button>
+  </div>
+
+  <div class="demo-box">
+    <strong>Demo Credentials</strong><br>
+    Agent — agent@insure.com / agent123<br>
+    Customer — customer@insure.com / cust123
+  </div>
+
+</div>
+
+<script>
+  let currentRole = "customer";
+
+  function switchRole(role) {
+    currentRole = role;
+    document.getElementById("tab-customer").classList.toggle("active", role === "customer");
+    document.getElementById("tab-agent").classList.toggle("active", role === "agent");
+    document.getElementById("card-title").textContent = role === "agent" ? "Agent Login" : "Customer Login";
+    document.getElementById("card-sub").textContent  = role === "agent"
+      ? "Manage policies, applications & claims"
+      : "Access your policies, applications & claims";
+    hideAlert();
+  }
+
+  function clearErr(field) {
+    document.getElementById(field).classList.remove("error");
+    document.getElementById(field + "-err").classList.remove("show");
+    hideAlert();
+  }
+
+  function hideAlert() {
+    const a = document.getElementById("alert-box");
+    a.style.display = "none"; a.className = "alert";
+  }
+
+  function showAlert(msg, type) {
+    const a = document.getElementById("alert-box");
+    a.className = `alert ${type}-alert`;
+    a.innerHTML = (type === "error" ? "⚠️ " : "✅ ") + msg;
+    a.style.display = "flex";
+  }
+
+  function validate() {
+    let ok = true;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRe.test(email)) {
+      document.getElementById("email").classList.add("error");
+      document.getElementById("email-err").classList.add("show");
+      ok = false;
+    }
+    if (password.length < 4) {
+      document.getElementById("password").classList.add("error");
+      document.getElementById("password-err").classList.add("show");
+      ok = false;
+    }
+    return ok;
+  }
+
+  function handleLogin() {
+    hideAlert();
+    if (!validate()) return;
+
+    const btn = document.getElementById("login-btn");
+    btn.disabled = true; btn.textContent = "Signing in…";
+
+    const email    = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    fetch("http://localhost:5001/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, role: currentRole })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.user) {
+        showAlert("Login successful! Redirecting…", "success");
+        localStorage.setItem("user_id",   data.user.id);
+        localStorage.setItem("user_name", data.user.name || email);
+        localStorage.setItem("user_role", data.user.role);
+        setTimeout(() => {
+          window.location.href = currentRole === "agent" ? "agent-dashboard.html" : "customer-dashboard.html";
+        }, 800);
+      } else {
+        showAlert(data.message || "Invalid credentials", "error");
+        btn.disabled = false; btn.textContent = "Sign In";
+      }
+    })
+    .catch(() => {
+      showAlert("Cannot connect to server. Make sure the backend is running.", "error");
+      btn.disabled = false; btn.textContent = "Sign In";
+    });
+  }
+
+  // Allow Enter key to submit
+  document.addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+</script>
+</body>
+</html>
